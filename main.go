@@ -23,6 +23,8 @@ func main() {
 
 	router := gin.Default()
 
+	registerProductRoutes(router, db)
+
 	if err := router.Run(":8080"); err != nil {
 		log.Println("Ошибка запуска сервера:", err)
 	}
