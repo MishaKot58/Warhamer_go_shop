@@ -17,11 +17,12 @@ type Category struct {
 	ID   int    `json:"id"`
 	Name string `json:"name"`
 }
-
 const productSelect = `
-	SELECT id, name, price, stock, COALESCE(category_id, 0), '',
-	       description, image_url
+	SELECT products.id, products.name, products.price, products.stock,
+	       COALESCE(products.category_id, 0), COALESCE(categories.name, ''),
+	       products.description, products.image_url
 	FROM products
+	LEFT JOIN categories ON products.category_id = categories.id
 `
 
 func scanProducts(rows *sql.Rows) ([]Product, error) {
