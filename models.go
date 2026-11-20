@@ -17,6 +17,19 @@ type Category struct {
 	ID   int    `json:"id"`
 	Name string `json:"name"`
 }
+
+type AuthRequest struct {
+	FullName string `json:"full_name"`
+	Email    string `json:"email"`
+	Password string `json:"password"`
+}
+
+type PublicUser struct {
+	ID       int    `json:"id"`
+	FullName string `json:"full_name"`
+	Email    string `json:"email"`
+	Role     string `json:"role"`
+}
 const productSelect = `
 	SELECT products.id, products.name, products.price, products.stock,
 	       COALESCE(products.category_id, 0), COALESCE(categories.name, ''),

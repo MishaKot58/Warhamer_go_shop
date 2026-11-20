@@ -75,7 +75,7 @@ func registerCategoryRoutes(router *gin.Engine, db *sql.DB) {
 		c.JSON(http.StatusOK, products)
 	})
 
-	router.POST("/categories", func(c *gin.Context) {
+	router.POST("/categories", requireAuth(db), requireAdmin(), func(c *gin.Context) {
 		var category Category
 		if err := c.ShouldBindJSON(&category); err != nil {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "неверный JSON"})
@@ -97,7 +97,7 @@ func registerCategoryRoutes(router *gin.Engine, db *sql.DB) {
 		c.JSON(http.StatusCreated, gin.H{"message": "категория добавлена"})
 	})
 
-	router.PUT("/categories/:id", func(c *gin.Context) {
+	router.PUT("/categories/:id", requireAuth(db), requireAdmin(), func(c *gin.Context) {
 		id, err := strconv.Atoi(c.Param("id"))
 		if err != nil || id < 1 {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "неверный id категории"})
@@ -136,7 +136,7 @@ func registerCategoryRoutes(router *gin.Engine, db *sql.DB) {
 		c.JSON(http.StatusOK, gin.H{"message": "категория изменена"})
 	})
 
-	router.DELETE("/categories/:id", func(c *gin.Context) {
+	router.DELETE("/categories/:id", requireAuth(db), requireAdmin(), func(c *gin.Context) {
 		id, err := strconv.Atoi(c.Param("id"))
 		if err != nil || id < 1 {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "неверный id категории"})

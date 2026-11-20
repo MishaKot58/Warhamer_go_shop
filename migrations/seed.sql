@@ -1,3 +1,5 @@
+INSERT INTO users (full_name, email, password_hash, role) VALUES ('Администратор', 'admin@warhammer.shop', '$2a$10$T0E3u6Nc4LtGUkBIzxaFluRF8NBMDTLMfMo1I7bKXaH5Pdgqt.a6K', 'admin');
+
 INSERT INTO categories (id, name) VALUES
     (1, 'Стартовые наборы'),
     (2, 'Combat Patrol'),

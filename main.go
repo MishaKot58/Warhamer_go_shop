@@ -23,6 +23,7 @@ func main() {
 
 	router := gin.Default()
 
+	registerAuthRoutes(router, db)
 	registerProductRoutes(router, db)
 	registerCategoryRoutes(router, db)
 

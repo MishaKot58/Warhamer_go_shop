@@ -60,7 +60,7 @@ func registerProductRoutes(router *gin.Engine, db *sql.DB) {
 		c.JSON(http.StatusOK, product)
 	})
 
-	router.POST("/product", func(c *gin.Context) {
+	router.POST("/product", requireAuth(db), requireAdmin(), func(c *gin.Context) {
 		var product Product
 		if err := c.ShouldBindJSON(&product); err != nil {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "неверный JSON"})
@@ -85,7 +85,7 @@ func registerProductRoutes(router *gin.Engine, db *sql.DB) {
 		c.JSON(http.StatusCreated, gin.H{"message": "товар добавлен"})
 	})
 
-	router.PUT("/products/:id", func(c *gin.Context) {
+	router.PUT("/products/:id", requireAuth(db), requireAdmin(), func(c *gin.Context) {
 		id, err := strconv.Atoi(c.Param("id"))
 		if err != nil || id < 1 {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "неверный id товара"})
@@ -128,7 +128,7 @@ func registerProductRoutes(router *gin.Engine, db *sql.DB) {
 		c.JSON(http.StatusOK, gin.H{"message": "товар изменён"})
 	})
 
-	router.DELETE("/products/:id", func(c *gin.Context) {
+	router.DELETE("/products/:id", requireAuth(db), requireAdmin(), func(c *gin.Context) {
 		id, err := strconv.Atoi(c.Param("id"))
 		if err != nil || id < 1 {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "неверный id товара"})
