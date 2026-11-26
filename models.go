@@ -30,6 +30,42 @@ type PublicUser struct {
 	Email    string `json:"email"`
 	Role     string `json:"role"`
 }
+
+type CreateOrderRequest struct {
+	FullName string            `json:"full_name"`
+	Phone    string            `json:"phone"`
+	Address  string            `json:"address"`
+	Items    []CreateOrderItem `json:"items"`
+}
+
+type CreateOrderItem struct {
+	ProductID int `json:"product_id"`
+	Quantity  int `json:"quantity"`
+}
+
+type Order struct {
+	ID          int         `json:"id"`
+	UserID      int         `json:"user_id"`
+	FullName    string      `json:"full_name"`
+	Phone       string      `json:"phone"`
+	Address     string      `json:"address"`
+	Status      string      `json:"status"`
+	TotalAmount int64       `json:"total_amount"`
+	CreatedAt   string      `json:"created_at"`
+	UpdatedAt   string      `json:"updated_at"`
+	Items       []OrderItem `json:"items"`
+}
+
+type OrderItem struct {
+	ProductID   int    `json:"product_id"`
+	ProductName string `json:"product_name"`
+	Quantity    int    `json:"quantity"`
+}
+
+type UpdateOrderRequest struct {
+	Status string `json:"status"`
+}
+
 const productSelect = `
 	SELECT products.id, products.name, products.price, products.stock,
 	       COALESCE(products.category_id, 0), COALESCE(categories.name, ''),

@@ -26,6 +26,7 @@ func main() {
 	registerAuthRoutes(router, db)
 	registerProductRoutes(router, db)
 	registerCategoryRoutes(router, db)
+	registerOrderRoutes(router, db)
 
 	if err := router.Run(":8080"); err != nil {
 		log.Println("Ошибка запуска сервера:", err)
